@@ -1,0 +1,1 @@
+{"lang": "ruby", "package": "u537-rails-admin-lite", "commands": {"install": [["bundle", "install"]], "check": [["ruby", "scripts/check.rb"]]}}
