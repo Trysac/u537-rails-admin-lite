@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "trysac/rails_admin_lite"
+require_relative "support/test_app"
 
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|

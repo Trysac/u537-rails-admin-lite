@@ -1,32 +1,28 @@
 # Architecture
 
-## Purpose
+`Trysac::RailsAdminLite` is a mountable Rails engine. Everything lives under `lib/` because the gem only packages that folder.
 
-The gem `u537-rails-admin-lite` is a small, dependency-free Ruby library: Mountable Rails engine that builds list, search, create, edit and delete screens from Active Record models with little setup
+## Parts
 
-## Shape
+| File | Role |
+|---|---|
+| `lib/trysac/rails_admin_lite.rb` | Public API: `register`, `authorize`, `resources`, `resource_for`, `authorization_for`, `reset!`. State is guarded by a mutex; at most 200 models. |
+| `errors.rb` | `Error` (an `ArgumentError`) with a stable `code`, and its subclasses. |
+| `resource.rb` | A registered model: which columns are shown, written, searched and sorted; the field kind of each column; paths. |
+| `query.rb` | Search, order and page of a list from untrusted parameters (text cut at 100, page clamped, sort by whitelist, LIKE wildcards escaped). |
+| `page.rb` | Builds the HTML with ActionView tag helpers, so every value is escaped. |
+| `engine.rb` | The `Rails::Engine` and its eight routes. |
+| `engine/app/controllers/.../resources_controller.rb` | One controller for all models, autoloaded by the engine. |
 
-```text
-caller code --> require "trysac/rails_admin_lite" (lib/trysac/rails_admin_lite.rb)
-                    |
-                    +-- module Trysac::RailsAdminLite (lib/trysac/rails_admin_lite/)
-                          +-- modules with pure module functions; no I/O, no global mutable state
-                          +-- @api private helpers (optional)
-```
+## Request flow
 
-- **Public API**: every public module, class, constant and method under `lib/` that is not marked
-  `@api private`. Private helpers may change without a major version.
-- **Errors**: invalid input raises an `ArgumentError` subclass of the library (such as
-  `BlankInputError`) documented with `@raise`. The library never prints, exits, monkey-patches
-  core classes or changes global state.
-- **Side effects**: none. If a feature needs I/O, accept an IO object, a string or a small duck
-  type instead of opening files, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check.rb` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+1. Permission check (`403`, deny by default).
+2. CSRF check for non-GET requests (`422`).
+3. Registered model and served action (`404` otherwise).
+4. The action runs; writes only accept the editable columns.
 
 ## Decisions
 
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- The HTML is built in Ruby instead of `.erb` templates, because template files are not an allowed file type in this repository.
+- Columns that look sensitive are filtered by name; this is a safety net, not a replacement for the application's own authorization.
+- The registry is process-wide state, like a Rails initializer; `reset!` exists for tests.

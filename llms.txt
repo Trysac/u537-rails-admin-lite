@@ -1,16 +1,15 @@
 # rails-admin-lite
 
-> Mountable Rails engine that builds list, search, create, edit and delete screens from Active Record models with little setup Gem `u537-rails-admin-lite`, module `Trysac::RailsAdminLite`, MIT licensed, Ruby >= 4.0,
-> standard library only.
+> Mountable Rails engine that builds list, search, create, edit and delete screens from Active Record models with little setup. Gem `u537-rails-admin-lite`, module `Trysac::RailsAdminLite`, MIT licensed, Ruby >= 4.0, Rails 8.1, standard library only.
 
 ## Docs
 
 - [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
 - [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
 - [Testing](docs/TESTING.md): how to run and extend the specs
+- [Security](docs/SECURITY.md): threat model and limits
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective, scope and out of scope

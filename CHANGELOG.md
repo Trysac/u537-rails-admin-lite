@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Mountable `Trysac::RailsAdminLite::Engine` that builds list, search, sort, pagination, create, edit and delete screens from Active Record models, with `RailsAdminLite.register`, a deny-by-default `RailsAdminLite.authorize`, escaped search wildcards, whitelisted sorting and CSRF-protected deletion.
 - Initial project structure from the factory utility template.

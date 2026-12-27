@@ -7,7 +7,8 @@
 # required version.rb would count as uncovered. The optional carriage return keeps the match on a CRLF checkout.
 Gem::Specification.new do |spec|
   spec.name = "u537-rails-admin-lite"
-  spec.version = File.read(File.join(__dir__, "lib/trysac/rails_admin_lite/version.rb"))[/^\s*VERSION = "([^"]+)"\r?$/, 1]
+  spec.version = File.read(File.join(__dir__, "lib/trysac/rails_admin_lite/version.rb"))[/^\s*VERSION = "([^"]+)"\r?$/,
+                                                                                         1]
   spec.authors = ["Miguel Gomez"]
   spec.summary = <<~SUMMARY.strip
     Mountable Rails engine that builds list, search, create, edit and delete screens from Active Record models with little setup
@@ -24,4 +25,6 @@ Gem::Specification.new do |spec|
 
   spec.files = Dir["lib/**/*.rb", "CHANGELOG.md", "LICENSE", "README.md"]
   spec.require_paths = ["lib"]
+
+  spec.add_dependency "rails", ">=8.1", "<9"
 end
